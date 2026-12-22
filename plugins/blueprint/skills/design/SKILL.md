@@ -113,7 +113,7 @@ If you're unsure which mode to use, default to **draft with assumptions** and of
 
 Pick by what the doc is *for*:
 
-- **Decision-making doc (RFC, design doc, ADR)** — the doc is an argument for one approach over alternatives. Reviewers' job is to challenge the choice. Lead with the decision and the trade-off.
+- **Decision-making doc (RFC, design doc)** — the doc is an argument for one approach over alternatives. Reviewers' job is to challenge the choice. Lead with the decision and the trade-off.
 - **Alignment doc (feature spec, design proposal)** — the decision is mostly settled; the doc helps a team build the same thing. Lead with the user-facing behavior and the technical contract.
 - **Record doc (ADR, post-decision write-up)** — the decision has been made; the doc captures *why* for future archaeology. Be terse, focus on context and constraints that future readers won't have.
 - **Working-backwards doc (PR/FAQ)** — useful when the customer value is the thing in doubt. Write the press release first; if the value isn't crisp, the project may not be worth doing.
@@ -134,7 +134,7 @@ Every design doc — regardless of format — needs to answer these questions in
 8. **How will we know it worked?** Concrete metrics with targets, not "improve performance."
 9. **What's explicitly out of scope?** Bounds the conversation. Prevents scope creep mid-review.
 
-For smaller proposals (Mini RFC), questions 1, 2, 4, 6, 8 are usually enough. For a major architectural change, expect to answer all of them plus implementation phasing, migration, rollback, and observability.
+For smaller proposals (Mini RFC), questions 1, 2, 4, 5, 6, 7 and 8 are usually enough, each in a few sentences. For a major architectural change, expect to answer all of them plus implementation phasing, migration, rollback, and observability.
 
 ### Step 5 — Add the header
 
@@ -168,7 +168,7 @@ If the user pastes or links a draft, do this before anything else:
 
 Then give feedback as a reviewer would, prioritized: structural problems first (missing decision, missing alternatives), then specific weaknesses, then nits last. Don't rewrite the doc unless asked.
 
-If the draft is already in `docs/designs/`, dispatch the `design-evaluator` subagent on it directly rather than reviewing it inline.
+If the draft is already in `docs/designs/` and the user wants it fixed, dispatch the `design-evaluator` subagent, which edits the file. If they asked only for a critique, review it inline and leave the file unchanged.
 
 ## Writing technique that matters
 
@@ -206,7 +206,7 @@ Read these on demand, not eagerly:
 
 Don't write a design doc that reads like it was generated. Signs that you've slipped into that mode: every section starts with the section name as a sentence ("The goal of this design is to..."), checklists where prose belongs, hedging language ("This solution may potentially..."), excessive headers for short content. Write like an engineer making a case to a colleague who will push back. Confident, specific, and willing to name what's hard.
 
-**Output guideline:** keep the design doc and your replies 80% of the way to ASD-STE100 (Simplified Technical English).
+**Output guideline** (the design doc and your replies): Use simple, common words and clear phrases. Use active voice, and call the same thing by the same name throughout. Write the way you would explain it to a colleague: join related ideas with words like "because", "but" and "so", and vary sentence length. Don't split one line of reasoning into a string of short, separate statements.
 
 ## Next Step
 

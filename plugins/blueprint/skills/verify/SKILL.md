@@ -95,8 +95,7 @@ rubric are one list read from two ends.
 Dispatching the referee costs nothing interactively — the subagent finishes and
 notifies you. **Non-interactively it loses the whole run.** A subagent is
 background work; `claude -p` waits a bounded time for background work and then
-terminates it, so the turn ends with no report, after the tokens are spent. The
-tell is a run that finishes in ~5 turns instead of ~50.
+terminates it, so the turn ends with no report, after the tokens are spent.
 
 **How to tell.** You cannot see how you were launched, so decide from what is
 in front of you. Treat the run as headless when the caller's instructions say

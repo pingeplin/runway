@@ -29,16 +29,16 @@ If invoked **with a description** (e.g., `/blueprint "add coupon validation to o
 
 Blueprint **produces intent** and **referees the result**; it does not drive the implementation. You (or any coding agent — Claude Code, Codex, Cursor, a teammate) build against the spec however works best. Blueprint owns the two brackets: the contract going in (`/spec`) and the verdict coming out (`/verify`). The durable artifact is the test suite; the spec is the contract that produces it.
 
-**Output guideline:** keep your summaries, gate questions and replies 80% of the way to ASD-STE100 (Simplified Technical English).
+**Output guideline** (your summaries, gate questions and replies): Use simple, common words and clear phrases. Use active voice, and call the same thing by the same name throughout. Write the way you would explain it to a colleague: join related ideas with words like "because", "but" and "so", and vary sentence length. Don't split one line of reasoning into a string of short, separate statements.
 
 ## Detect task size first
 
 Before starting, assess scope and recommend the right entry point:
 
 - **Architectural decision / approach in question** — Start at `/design`. Pick a doc type (Mini RFC, RFC, ADR, Feature Doc, SDD, PR/FAQ); approve the design before continuing to `/spec`.
-- **Single feature, approach is clear** — Skip `/design`. Start at `/spec`; the spec can be lightweight (~200 words) but must still carry an interface contract, scenarios, the agent instruction, and a Definition of Done.
+- **Single feature, approach is clear** — Skip `/design`. Start at `/spec`; the spec can be lightweight but must still carry an interface contract, scenarios, the agent instruction, and a Definition of Done.
 - **Single feature, approach is open** — Start at `/design` for a Mini RFC, then `/spec`.
-- **Small bug fix** — A lightweight `/spec` (a handful of scenarios + Definition of Done) is still worth it so `/verify` has something to check. For a one-line fix, skip the ceremony and just `/verify` against the existing tests.
+- **Small bug fix** — A lightweight `/spec` (a handful of scenarios + Definition of Done) is still worth it so `/verify` has something to check. For a one-line fix, skip the ceremony: no spec and no `/verify`, which needs a spec. The repo's existing tests are the check.
 - **Large feature** — Break into sub-features, each with its own spec. Run `/blueprint` for each. Use `/design` if any have non-obvious approaches.
 - **Prototype / spike** — Don't use blueprint. Just explore directly with your coding agent — no spec, no gate. If a decision falls out of the spike, formalize it with `/design` or `/spec` and build it for real.
 - **Review only** — Jump to `/review` (single-lens audit) or `/verify` (full post-implementation gate).

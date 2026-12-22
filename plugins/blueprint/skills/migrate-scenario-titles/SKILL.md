@@ -10,7 +10,8 @@ argument-hint: '[path-to-spec | all]'
 title, not a number. This skill moves older specs, and every place that
 refers to their numbers, to titles. It will be removed in the next major
 release of blueprint. When you remove it, also remove the references to it
-in `agents/referee.md` and `references/review-impl.md`.
+in `agents/referee.md`, `agents/spec-evaluator.md`, `references/review-impl.md`
+and the skills table in `README.md`.
 
 ## Scope
 
@@ -144,5 +145,9 @@ Do all of these before you report:
 - Change names, not behavior. The scenario text, the test logic and the code
   stay the same.
 - When you are not sure, leave the hit and report it.
-- Output guideline: keep the titles, the report and your replies 80% of the
-  way to ASD-STE100 (Simplified Technical English).
+- Output guideline (the titles, the report and your replies): Use simple,
+  common words and clear phrases. Use active voice, and call the same thing by
+  the same name throughout. Write the way you would explain it to a colleague:
+  join related ideas with words like "because", "but" and "so", and vary
+  sentence length. Don't split one line of reasoning into a string of short,
+  separate statements.

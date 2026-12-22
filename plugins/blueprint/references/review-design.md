@@ -2,7 +2,7 @@
 
 Review a design doc as a skeptical reviewer would — for argument strength, not section completeness. A doc with every section but no real argument fails. A doc missing sections but making a sharp case succeeds. Judge the argument first.
 
-Apply these phases in order.
+Apply these phases in order. The "Autonomous fixes" lines are for the `design-evaluator` agent. A standalone `/review` is read-only: report those items as findings and leave the doc unchanged.
 
 ## Phase 1 — Decision Clarity
 

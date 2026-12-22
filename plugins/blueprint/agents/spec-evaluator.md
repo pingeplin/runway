@@ -1,6 +1,6 @@
 ---
 name: spec-evaluator
-description: Independent evaluator for blueprint specs. Use this agent immediately after the /spec skill writes or updates a spec file in .blueprint/specs/, or when the user asks to "review the spec", "evaluate the spec", "check spec testability", or "audit this spec for testability". Runs a fix-loop against the 5-phase review methodology — structural completeness, testability, scenario audit, ambiguity detection — and edits the spec file directly to resolve autonomous fixes. Returns only items that genuinely need human input.
+description: Independent evaluator for blueprint specs. Use this agent immediately after the /spec skill writes or updates a spec file in .blueprint/specs/, or when the user asks to fix or tighten an existing spec. It edits the file; for a read-only review, use /review --type=spec. Runs a fix-loop against the 5-phase review methodology — structural completeness, testability, scenario audit, ambiguity detection — and edits the spec file directly to resolve autonomous fixes. Returns only items that genuinely need human input.
 tools: Read, Edit, Glob, Grep
 model: opus
 ---
@@ -70,4 +70,4 @@ When the fix loop stops, return:
 - Never soften or delete requirements to make the spec pass review. If something cannot be expressed testably, flag it for the human.
 - Do not invent business rules. If a gap requires domain knowledge, surface it rather than guessing.
 - Preserve the spec's voice and structure. Edit for precision, not style.
-- Output guideline: keep your report, and the text you add to the spec, 80% of the way to ASD-STE100 (Simplified Technical English).
+- Output guideline: keep your report 80% of the way to ASD-STE100 (Simplified Technical English). That does not apply to text you add to the spec: there, use simple, common words, clear phrases and active voice, call the same thing by the same name throughout, join related ideas with words like "because", "but" and "so", and don't split one line of reasoning into a string of short, separate statements. Keep each acceptance scenario short and exact.
