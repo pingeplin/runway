@@ -4,7 +4,7 @@ All notable changes to the `blueprint` TDD plugin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/);
 versions follow SemVer.
 
-## [Unreleased]
+## [4.4.0] — 2026-12-22
 
 **Prompts that no longer contradict each other, and documents that read
 less like a manual.** A second prompt audit found instructions that
