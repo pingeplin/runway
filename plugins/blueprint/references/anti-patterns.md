@@ -169,6 +169,8 @@ test_order_total_equals_sum_of_items_plus_tax_minus_discount()
 - Names missing the expected outcome: `test_expired_coupon`
 
 **Good naming pattern:** `test_[action]_[scenario]_[expected_outcome]`
+When the test covers a spec scenario, the scenario title or its slug is a good
+name, even if it does not follow this pattern.
 
 Examples:
 - `test_create_order_with_expired_coupon_returns_validation_error`

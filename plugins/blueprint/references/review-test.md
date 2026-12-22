@@ -56,8 +56,8 @@ mock_repo.save.assert_called_once_with(expected_entity)
 
 # After: behavioral
 result = service.create(input_data)
-assert result.id is not None
-assert db.query(Entity).filter_by(id=result.id).first() is not None
+saved = service.get(result.id)
+assert saved.name == input_data.name
 ```
 
 **R2: Mock Boundary Correction** — Mock placed on internal collaborator; move mock to external boundary.

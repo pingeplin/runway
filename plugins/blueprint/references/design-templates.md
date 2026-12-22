@@ -9,7 +9,9 @@ Every template should begin with the standard blueprint header:
 ```markdown
 # {yymm.xxxx} {Title}
 
-**Date:** YYYY-MM-DD · **Status:** draft · **Author:** {name}
+**Date:** {YYYY-MM-DD}
+**Status:** draft
+**Author:** {name}
 **Doc type:** {Mini RFC | RFC | ADR | Feature Doc | SDD | PR/FAQ}
 ```
 
@@ -31,6 +33,9 @@ For changes where the decision is small enough that ~1 page is enough. Adding an
 
 ## Trade-offs accepted
 [What this costs us — perf, complexity, future flexibility]
+
+## Key assumption
+[The thing this change rests on, and what happens if it is wrong]
 
 ## Success criteria
 [How we'll know it worked, with concrete numbers]

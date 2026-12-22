@@ -171,9 +171,9 @@ Use the template below. Omit sections that the Section Guide marks as skippable 
 
 ## For the Implementing Agent
 
-> **Your job:** make every acceptance scenario above pass with tests that would *fail if the behavior were wrong*. A green suite that passes for the wrong reason does not satisfy this contract — `/verify` will hunt for vacuous tests by asking, of each behavior, "what is the smallest change that breaks this, and would any test catch it?"
+> **Your job:** make every acceptance scenario above pass with tests that would *fail if the behavior were wrong*. A green suite that passes for the wrong reason does not satisfy this contract. For each behavior, find the smallest change that would break it, and make sure a test catches that change.
 
-Implement however you work best — blueprint does not prescribe order, cadence, or commit structure. Only the result is checked. Write tests to the project's conventions and to these principles (the same ones `/verify` scores against):
+Implement however you work best — blueprint does not prescribe order, cadence, or commit structure. Only the result is checked. Write tests to the project's conventions and to these principles:
 
 - **Behavioral over structural** — assert observable output/effects, not internals; the suite must survive refactoring.
 - **Every test can fail** — no copy-pasted expected values, no asserting a constant, no tautologies.
@@ -241,11 +241,11 @@ A scenario title is the name that people and agents use for the scenario in revi
 ## General Guidelines
 
 - **Be concrete** — use real file paths, function names, and data shapes from the codebase where possible
-- **Right-size the doc** — a small feature (1-3 files) needs ~200-500 words; a cross-cutting change needs 1000+ words with data flow and migration details. Use the Section Guide to decide what to skip
+- **Right-size the doc** — a small feature (1-3 files) needs a short Context, Motivation and Proposed Solution plus its scenarios; a cross-cutting change also needs data flow and migration details. Use the Section Guide to decide what to skip
 - **Write testable requirements** — every behavior in the Proposed Solution should appear as an Acceptance Scenario. Beck's principle: scenarios describe observable behaviors (Given/When/Then), not implementation steps
 - **No implementation code** — use pseudo-code or interface signatures, not copy-pasteable implementations. The spec says *what* and *what done looks like*; the implementing agent decides *how*
 - **The spec must be self-contained for handoff** — an agent that has only this file (plus the linked design) should be able to build and self-check. If a scenario can't be turned into a test that fails when the behavior breaks, it isn't done being specified
-- **Output guideline** — keep the spec and your replies 80% of the way to ASD-STE100 (Simplified Technical English)
+- **Output guideline** (the spec and your replies) — Use simple, common words and clear phrases. Use active voice, and call the same thing by the same name throughout. Write the way you would explain it to a colleague: join related ideas with words like "because", "but" and "so", and vary sentence length. Don't split one line of reasoning into a string of short, separate statements. Keep each acceptance scenario short and exact.
 - **Status values:** `draft` -> `accepted` -> `implemented` -> `superseded`
 - If the user provides `$ARGUMENTS`, use it as the feature name and description context
 - If no `$ARGUMENTS` are provided, ask the user for a feature name and a brief description before generating

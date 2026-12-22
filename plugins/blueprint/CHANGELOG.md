@@ -4,6 +4,53 @@ All notable changes to the `blueprint` TDD plugin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/);
 versions follow SemVer.
 
+## [Unreleased]
+
+**Prompts that no longer contradict each other, and documents that read
+less like a manual.** A second prompt audit found instructions that
+disagreed across files. The main one: a request to critique a draft could
+start an evaluator that edits the file. Not measured: no eval covers this
+release.
+
+### Changed
+
+- **Output guideline for documents and replies.** `/blueprint`, `/design`,
+  `/spec` and `/migrate-scenario-titles` no longer name ASD-STE100. They ask
+  for simple words, active voice and consistent terms, with related ideas
+  joined instead of split into short, separate statements. The two
+  evaluators do the same for the text they add to a doc or spec. Commit
+  messages and the `/verify`, `/review`, referee and evaluator reports keep
+  the ASD-STE100 guideline.
+- **A critique leaves the file unchanged.** `design-evaluator` and
+  `spec-evaluator` now trigger after `/design` or `/spec`, or when the user
+  asks to fix or tighten a document. For a read-only review, use `/review`.
+  `references/review-design.md` says that its autonomous fixes are for the
+  evaluator only.
+- **Mini RFCs cover alternatives and the riskiest assumption,** because the
+  evaluator requires both. The template has a new "Key assumption" section.
+- **The spec's note to the implementing agent** states the requirement (a
+  test catches the smallest breaking change) instead of describing how
+  `/verify` checks it.
+
+### Fixed
+
+- `/blueprint` sent one-line fixes to `/verify`, which needs a spec. The
+  repo's existing tests are now the check.
+- `/design` listed ADR as a decision-making doc and as a record doc. It is a
+  record doc.
+- The design template header now matches the one `/design` writes.
+- The word counts for small specs are gone, because the template's fixed
+  sections alone could exceed them.
+- The "after" example in `references/review-test.md` made the weak assertion
+  that the same file rejects.
+- `references/anti-patterns.md` accepts tests named after a scenario title.
+- `/migrate-scenario-titles` lists every reference to clean up when it is
+  removed.
+
+### Removed
+
+- A debugging note in `/verify` that the running agent could not use.
+
 ## [4.3.0] — 2026-11-24
 
 **Scenarios have titles, not numbers, and the referee trusts the repo's
